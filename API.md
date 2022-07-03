@@ -221,14 +221,14 @@ setInterval(machine.Emit('timer'), 2000)
 
 - A range of convenience methods for adding listeners.
 
-| Transition    | Description                                                                                               |
+| Transition    | Adds a listener that runs a callback immediately...                                                                                               |
 | ------------- | --------------------------------------------------------------------------------------------------------- |
-| `onEntering`  | Adds a listener that runs a callback immediately BEFORE the specified-state becomes the current one.      |
-| `onEntered`   | Adds a listener that runs a callback immediately AFTER the specified-state becomes the current one.       |
-| `onExiting`   | Adds a listener that runs a callback immediately BEFORE the specified-state is no longer the current one. |
-| `onExited`    | Adds a listener that runs a callback immediately AFTER the specified-state is no longer the current one.  |
-| `onSwitching` | Adds a listener that runs a callback immediately before ANY state-change.                                 |
-| `onSwitched`  | Adds a listener that runs a callback immediately after ANY state-change.                                  |
+| `onEntering`  | ... BEFORE the specified-state becomes the current one.      |
+| `onEntered`   | ... AFTER the specified-state becomes the current one.       |
+| `onExiting`   | ... BEFORE the specified-state is no longer the current one. |
+| `onExited`    | ... AFTER the specified-state is no longer the current one.  |
+| `onSwitching` | ... before ANY state-change.                                 |
+| `onSwitched`  | ... after ANY state-change.                                  |
 
 | Returns  | Description                           |
 | -------- | ------------------------------------- |
