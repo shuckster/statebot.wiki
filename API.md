@@ -458,7 +458,64 @@ machine.peek('start')
 
 ### currentState()
 
+```js
+machine.currentState()
+```
+
+| Returns |
+| ------- |
+| string  |
+
+Returns the current state.
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('coroutine', {
+  chart: `
+    suspended -> running -> (suspended | dead)
+  `,
+})
+
+machine.currentState()
+// "suspended"
+```
+
+</details>
+
+---
+
 ### previousState()
+
+```js
+machine.previousState()
+```
+
+Returns the previous state.
+
+| Returns            |                                                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| string / undefined | The previous state, or `undefined` if there isn't one (ie; you have just called `.reset()` , or the machine has just started.) |
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('simple-sender', {
+  chart: `
+    idle -> sending -> done
+  `,
+})
+
+machine.enter('sending')
+machine.previousState()
+// "idle"
+```
+
+</details>
+
+---
 
 ### history()
 
