@@ -4,7 +4,7 @@
 import { Statebot, isStatebot, routeIsPossible, assertRoute } from 'statebot'
 ```
 
-## API
+## Hitchers
 
 ### `performTransitions(transitions)`
 
@@ -246,7 +246,7 @@ machine.enter('sending')
 machine.enter('done')
 ```
 
-## API: Status
+## Status
 
 ### canTransitionTo()
 
@@ -272,7 +272,7 @@ machine.enter('done')
 
 ### paused()
 
-## API: Actions
+## Actions
 
 ### emit()
 
