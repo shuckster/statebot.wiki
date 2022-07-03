@@ -4,11 +4,9 @@
 import { Statebot, isStatebot, routeIsPossible, assertRoute } from 'statebot'
 ```
 
-## API
+## API: Hitchers
 
-### Hitchers
-
-#### `performTransitions(transitions)`
+### `performTransitions(transitions)`
 
 | Parameter   | Type              | Description                                                                                                                                                                                                                                    |
 | ----------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -85,7 +83,7 @@ function sendData() {
 }
 ```
 
-#### `onEvent(name, cb)`
+### `onEvent(name, cb)`
 
 | Parameter | Type     | Description     |
 | --------- | -------- | --------------- |
@@ -126,7 +124,7 @@ machine.onEvent('timer', () => {
 setInterval(machine.Emit('timer'), 2000)
 ```
 
-#### `onTransitions(transitions)`
+### `onTransitions(transitions)`
 
 | Parameter   | Type              | Description                                                                                                                                                                                                                                    |
 | ----------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -202,56 +200,56 @@ machine.onTransitions(({ Enter }) => ({
 // etc...
 ```
 
-#### onEntering()
+### onEntering()
 
-#### onEntered()
+### onEntered()
 
-#### onExiting()
+### onExiting()
 
-#### onExited()
+### onExited()
 
-#### onSwitching()
+### onSwitching()
 
-#### onSwitched()
+### onSwitched()
 
-### Status
+## API: Status
 
-#### canTransitionTo()
+### canTransitionTo()
 
-#### statesAvailableFromHere()
+### statesAvailableFromHere()
 
-#### peek()
+### peek()
 
-#### currentState()
+### currentState()
 
-#### previousState()
+### previousState()
 
-#### history()
+### history()
 
-#### inState()
+### inState()
 
-#### InState()
+### InState()
 
-#### info()
+### info()
 
-#### inspect()
+### inspect()
 
-#### name()
+### name()
 
-#### paused()
+### paused()
 
-### Actions
+## API: Actions
 
-#### emit()
+### emit()
 
-#### Emit()
+### Emit()
 
-#### enter()
+### enter()
 
-#### Enter()
+### Enter()
 
-#### pause()
+### pause()
 
-#### resume()
+### resume()
 
-#### reset()
+### reset()
