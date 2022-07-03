@@ -6,7 +6,11 @@ import { Statebot, isStatebot, routeIsPossible, assertRoute } from 'statebot'
 
 ## Hitchers
 
-### `performTransitions(transitions)`
+### `performTransitions()`
+
+```js
+machine.performTransitions(transitions)
+```
 
 - Perform transitions when events happen.
 
@@ -88,7 +92,11 @@ function sendData() {
 
 ---
 
-### `onTransitions(transitions)`
+### `onTransitions()`
+
+```js
+machine.onTransitions(transitions)
+``` 
 
 - Run callbacks when transitions happen.
 
@@ -171,7 +179,11 @@ machine.onTransitions(({ Enter }) => ({
 
 ---
 
-### `onEvent(name, cb)`
+### `onEvent()`
+
+```js
+machine.onEvent(name, cb)
+```
 
 - Adds a listener that runs a callback immediately after the specified event is called.
 
@@ -217,7 +229,11 @@ setInterval(machine.Emit('timer'), 2000)
 
 ---
 
-### `on*(name, cb)`
+### `on*()`
+
+```js
+machine.on*(name, cb)
+```
 
 - A range of convenience methods for adding listeners.
 
