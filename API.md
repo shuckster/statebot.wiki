@@ -8,7 +8,7 @@ import { Statebot, isStatebot, routeIsPossible, assertRoute } from 'statebot'
 
 ### `performTransitions(transitions)`
 
-Perform transitions when events happen.
+- Perform transitions when events happen.
 
 | Parameter   | Type              | Description                                                                                                                                                                                                                                    |
 | ----------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -19,6 +19,9 @@ Perform transitions when events happen.
 | function | A function that removes all listeners added by this method. |
 
 Use `then` to optionally add callbacks to those transitions. If a `then` method returns a function, it will be invoked when the state is _exited_ in the same manner as if an `.onExiting()` handler was created using it.
+
+<details>
+<summary><code>Example</code></summary>
 
 ```js
 var machine = Statebot('complex-form', {
@@ -81,9 +84,13 @@ function sendData() {
 }
 ```
 
+</details>
+
+---
+
 ### `onTransitions(transitions)`
 
-Run callbacks when transitions happen.
+- Run callbacks when transitions happen.
 
 | Parameter   | Type              | Description                                                                                                                                                                                                                                    |
 | ----------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -94,6 +101,9 @@ Run callbacks when transitions happen.
 | function | A function that removes all listeners added by this method. |
 
 If a callback returns a function, it will be invoked when the state is _exited_ in the same manner as if an `.onExiting()` handler was created using it.
+
+<details>
+<summary><code>Example</code></summary>
 
 ```js
 var machine = Statebot('half-duplex', {
@@ -157,9 +167,13 @@ machine.onTransitions(({ Enter }) => ({
 // etc...
 ```
 
+</details>
+
+---
+
 ### `onEvent(name, cb)`
 
-Adds a listener that runs a callback immediately after the specified event is called.
+- Adds a listener that runs a callback immediately after the specified event is called.
 
 | Parameter | Type     | Description     |
 | --------- | -------- | --------------- |
@@ -169,6 +183,9 @@ Adds a listener that runs a callback immediately after the specified event is ca
 | Returns  | Description                           |
 | -------- | ------------------------------------- |
 | function | A function that removes the listener. |
+
+<details>
+<summary><code>Example</code></summary>
 
 ```js
 var machine = Statebot('traffic-lights', {
@@ -196,7 +213,13 @@ machine.onEvent('timer', () => {
 setInterval(machine.Emit('timer'), 2000)
 ```
 
+</details>
+
+---
+
 ### `on*(name, cb)`
+
+- A range of convenience methods for adding listeners.
 
 | Transition    | Description                                                                                               |
 | ------------- | --------------------------------------------------------------------------------------------------------- |
@@ -210,6 +233,9 @@ setInterval(machine.Emit('timer'), 2000)
 | Returns  | Description                           |
 | -------- | ------------------------------------- |
 | function | A function that removes the listener. |
+
+<details>
+<summary><code>Example</code></summary>
 
 ```js
 var machine = Statebot('half-duplex', {
@@ -245,6 +271,10 @@ machine.onSwitched((toState, fromState) => {
 machine.enter('sending')
 machine.enter('done')
 ```
+
+</details>
+
+---
 
 ## Status
 
