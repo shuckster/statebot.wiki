@@ -96,7 +96,7 @@ function sendData() {
 
 ```js
 machine.onTransitions(transitions)
-``` 
+```
 
 - Run callbacks when transitions happen.
 
@@ -232,13 +232,13 @@ setInterval(machine.Emit('timer'), 2000)
 ### `on*()`
 
 ```js
-machine.on*(name, cb)
+machine.on * (name, cb)
 ```
 
 - A range of convenience methods for adding listeners.
 
-| Transition    | Adds a listener that runs a callback immediately...                                                                                               |
-| ------------- | --------------------------------------------------------------------------------------------------------- |
+| Transition    | Adds a listener that runs a callback immediately...          |
+| ------------- | ------------------------------------------------------------ |
 | `onEntering`  | ... BEFORE the specified-state becomes the current one.      |
 | `onEntered`   | ... AFTER the specified-state becomes the current one.       |
 | `onExiting`   | ... BEFORE the specified-state is no longer the current one. |
@@ -295,6 +295,64 @@ machine.enter('done')
 ## Status
 
 ### canTransitionTo()
+
+```js
+machine.canTransitionTo(states, options?)
+```
+
+Tests to see if we can transition to the specified state from the .currentState().
+
+| Parameter             | Type                   | Description                                                                                                                                                                                                        |
+| --------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| state                 | string / Array<string> |                                                                                                                                                                                                                    |
+| options               | object?                |                                                                                                                                                                                                                    |
+| options.afterEmitting | string                 | Can test if a certain state will be entered after emitting an event. Use `{ afterEmitting: 'eventName' }` as the second argument. Works only after using `.performTransitions()` to wire-up events to transitions. |
+
+| Returns |
+| ------- |
+| boolean |
+
+If more than one state is specified, true is returned only if ALL states are available.
+
+See also: `.peek()`.
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('game-menus', {
+  chart: `
+    loading ->
+      menu ->
+           play |
+        options |
+          sound |
+           quit
+
+    // Go back to menu
+    play | options | sound -> menu
+
+    // Can quit from main game, too
+    play -> quit
+  `,
+})
+
+machine.canTransitionTo('play')
+// false
+
+machine.enter('menu')
+machine.canTransitionTo(['play', 'options'])
+// true
+
+machine.canTransitionTo('play', {
+  afterEmitting: 'startGame',
+})
+// false
+```
+
+</details>
+
+---
 
 ### statesAvailableFromHere()
 
