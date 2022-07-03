@@ -393,6 +393,69 @@ machine.statesAvailableFromHere('receiving')
 
 ### peek()
 
+```js
+machine.peek(eventName, stateObject?)
+```
+
+Return the state the machine will be in after `.emit()`'ing the specified event.
+
+| Parameter   | Type    | Description                                                                                                                                                                                                                                                                                                           |
+| ----------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| eventName   | string  |                                                                                                                                                                                                                                                                                                                       |
+| stateObject | object? | If stateObject is `undefined`, `.peek()` defaults to returning `.currentState()` if the event will NOT trigger a transition. Otherwise, `stateObject` will be used as a key/value lookup, with key being the predicted state, and value being the corresponding literal or function to be run and its value returned. |
+
+| Returns             |
+| ------------------- |
+| string / null / any |
+
+Works only after using `.performTransitions()`.
+
+See also: `.canTransitionTo(state, .afterEmitting )`.
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('peek-a-boo', {
+  chart: `
+    idle -> running
+  `,
+})
+
+machine.performTransitions({
+  'idle -> running': {
+    on: 'start',
+  },
+})
+
+machine.peek('start')
+// "running"
+
+machine.peek('start', {
+  running: () => 'will be in the running state',
+})
+// "will be in the running state"
+
+machine.peek('unknown')
+// "idle"
+// Logs: Statebot[peek-a-boo]: Event not handled: "unknown"
+
+machine.peek('unknown', {
+  running: () => 'will be in the running state',
+})
+// null
+// Logs: Statebot[peek-a-boo]: Event not handled: "unknown"
+
+machine.emit('start')
+machine.peek('start')
+// "running"
+// Logs: Statebot[peek-a-boo]: Will not transition after emitting: "start"
+```
+
+</details>
+
+---
+
 ### currentState()
 
 ### previousState()
