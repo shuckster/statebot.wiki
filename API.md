@@ -4,9 +4,11 @@
 import { Statebot, isStatebot, routeIsPossible, assertRoute } from 'statebot'
 ```
 
-## API: Hitchers
+## API
 
 ### `performTransitions(transitions)`
+
+Perform transitions when events happen.
 
 | Parameter   | Type              | Description                                                                                                                                                                                                                                    |
 | ----------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -16,11 +18,7 @@ import { Statebot, isStatebot, routeIsPossible, assertRoute } from 'statebot'
 | -------- | ----------------------------------------------------------- |
 | function | A function that removes all listeners added by this method. |
 
-Perform transitions when events happen.
-
-Use `then` to optionally add callbacks to those transitions.
-
-If a `then` method returns a function, it will be invoked when the state is _exited_ in the same manner as if an `.onExiting()` handler was created using it.
+Use `then` to optionally add callbacks to those transitions. If a `then` method returns a function, it will be invoked when the state is _exited_ in the same manner as if an `.onExiting()` handler was created using it.
 
 ```js
 var machine = Statebot('complex-form', {
@@ -83,48 +81,9 @@ function sendData() {
 }
 ```
 
-### `onEvent(name, cb)`
-
-| Parameter | Type     | Description     |
-| --------- | -------- | --------------- |
-| name      | string   | The event name. |
-| cb        | function | The callback.   |
-
-| Returns  | Description                           |
-| -------- | ------------------------------------- |
-| function | A function that removes the listener. |
-
-Adds a listener that runs a callback immediately after the specified event is called.
-
-A function is returned that will remove the listener.
-
-```js
-var machine = Statebot('traffic-lights', {
-  chart: `
-    go ->
-      prepare-to-stop ->
-      stop
-
-    // ...gotta keep that traffic flowing
-    stop ->
-      prepare-to-go ->
-      go
-  `,
-})
-
-machine.performTransitions({
-  'stop -> prepare-to-go -> go': { on: 'timer' },
-  'go -> prepare-to-stop -> stop': { on: 'timer' },
-})
-
-machine.onEvent('timer', () => {
-  redrawTrafficLights()
-})
-
-setInterval(machine.Emit('timer'), 2000)
-```
-
 ### `onTransitions(transitions)`
+
+Run callbacks when transitions happen.
 
 | Parameter   | Type              | Description                                                                                                                                                                                                                                    |
 | ----------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -133,8 +92,6 @@ setInterval(machine.Emit('timer'), 2000)
 | Returns  | Description                                                 |
 | -------- | ----------------------------------------------------------- |
 | function | A function that removes all listeners added by this method. |
-
-Run callbacks when transitions happen.
 
 If a callback returns a function, it will be invoked when the state is _exited_ in the same manner as if an `.onExiting()` handler was created using it.
 
@@ -200,17 +157,94 @@ machine.onTransitions(({ Enter }) => ({
 // etc...
 ```
 
-### onEntering()
+### `onEvent(name, cb)`
 
-### onEntered()
+Adds a listener that runs a callback immediately after the specified event is called.
 
-### onExiting()
+| Parameter | Type     | Description     |
+| --------- | -------- | --------------- |
+| name      | string   | The event name. |
+| cb        | function | The callback.   |
 
-### onExited()
+| Returns  | Description                           |
+| -------- | ------------------------------------- |
+| function | A function that removes the listener. |
 
-### onSwitching()
+```js
+var machine = Statebot('traffic-lights', {
+  chart: `
+    go ->
+      prepare-to-stop ->
+      stop
 
-### onSwitched()
+    // ...gotta keep that traffic flowing
+    stop ->
+      prepare-to-go ->
+      go
+  `,
+})
+
+machine.performTransitions({
+  'stop -> prepare-to-go -> go': { on: 'timer' },
+  'go -> prepare-to-stop -> stop': { on: 'timer' },
+})
+
+machine.onEvent('timer', () => {
+  redrawTrafficLights()
+})
+
+setInterval(machine.Emit('timer'), 2000)
+```
+
+### `on*(name, cb)`
+
+| Transition    | Description                                                                                               |
+| ------------- | --------------------------------------------------------------------------------------------------------- |
+| `onEntering`  | Adds a listener that runs a callback immediately BEFORE the specified-state becomes the current one.      |
+| `onEntered`   | Adds a listener that runs a callback immediately AFTER the specified-state becomes the current one.       |
+| `onExiting`   | Adds a listener that runs a callback immediately BEFORE the specified-state is no longer the current one. |
+| `onExited`    | Adds a listener that runs a callback immediately AFTER the specified-state is no longer the current one.  |
+| `onSwitching` | Adds a listener that runs a callback immediately before ANY state-change.                                 |
+| `onSwitched`  | Adds a listener that runs a callback immediately after ANY state-change.                                  |
+
+| Returns  | Description                           |
+| -------- | ------------------------------------- |
+| function | A function that removes the listener. |
+
+```js
+var machine = Statebot('half-duplex', {
+  chart: `
+    idle -> sending | receiving -> done
+  `,
+})
+
+machine.onEntering('done', (fromState) => {
+  console.log('Entering from:', fromState)
+})
+
+machine.onEntered('done', () => {
+  console.log('We made it!')
+})
+
+machine.onExiting('idle', (toState) => {
+  console.log('Heading to:', toState)
+})
+
+machine.onExited('idle', () => {
+  console.log('Peace out!')
+})
+
+machine.onSwitching((toState, fromState) => {
+  console.log(`Going from "${fromState}" to "${toState}"`)
+})
+
+machine.onSwitched((toState, fromState) => {
+  console.log(`We went from "${fromState}" to "${toState}"`)
+})
+
+machine.enter('sending')
+machine.enter('done')
+```
 
 ## API: Status
 
