@@ -356,6 +356,41 @@ machine.canTransitionTo('play', {
 
 ### statesAvailableFromHere()
 
+```js
+machine.statesAvailableFromHere(state?)
+```
+
+Return an array of states accessible from the state specified. If no state is passed-in, the `.currentState()` is used.
+
+| Parameter | Type    | Description                                         |
+| --------- | ------- | --------------------------------------------------- |
+| state     | string? | The state to check. .currentState() if unspecified. |
+
+| Returns       |
+| ------------- |
+| Array<string> |
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('half-duplex', {
+  chart: `
+    idle -> sending | receiving -> done
+  `,
+})
+
+machine.statesAvailableFromHere()
+// ["sending", "receiving"]
+
+machine.statesAvailableFromHere('receiving')
+// ["done"]
+```
+
+</details>
+
+---
+
 ### peek()
 
 ### currentState()
