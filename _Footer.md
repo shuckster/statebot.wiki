@@ -1,0 +1,1 @@
+[`statebot` 🤖 ](https://github.com/shuckster/statebot) | [on npm](https://www.npmjs.com/package/statebot) | [docs home](https://github.com/shuckster/statebot/wiki) | [top of page](#)
