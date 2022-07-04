@@ -519,9 +519,7 @@ machine.previousState()
 
 ### history()
 
-### inState()
-
-### InState()
+### inState() / InState()
 
 ### info()
 
@@ -533,16 +531,10 @@ machine.previousState()
 
 ## Actions
 
-### emit()
+### emit() / Emit()
 
-### Emit()
+### enter() / Enter()
 
-### enter()
-
-### Enter()
-
-### pause()
-
-### resume()
+### pause() / resume()
 
 ### reset()
