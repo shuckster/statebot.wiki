@@ -535,6 +535,135 @@ machine.previousState()
 
 ### enter() / Enter()
 
+```js
+machine.enter(state, args?)
+```
+
+Immediately changes to the specified state, so long as it is accessible from the .currentState().
+
+| Parameter | Type    | Description                                         |
+| --------- | ------- | --------------------------------------------------- |
+| state     | string  | The desired state to switch-to.                     |
+| args      | ...any? | Optional arguments to pass to transition callbacks. |
+
+| Returns | Description                       |
+| ------- | --------------------------------- |
+| boolean | Whether or not the state changed. |
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('dialog', {
+  chart: `
+    idle -> showing-modal -> (saving | idle)
+      saving -> idle
+  `,
+})
+
+machine.currentState()
+// "idle"
+
+machine.enter('saving')
+// false
+
+// Statebot[dialog]: Invalid transition "idle->saving", not switching
+// > Previous transition: "[undefined]->idle"
+// > From "idle", valid states are: ["showing-modal"]
+
+machine.enter('showing-modal')
+// true
+```
+
+</details>
+
+```js
+machine.Enter (state, curriedArgs?)
+```
+
+Creates a function that changes to the specified state, so long as it is accessible from the .currentState().
+
+(This is essentially a convenience wrapper around .enter().)
+
+| Parameter   | Type    | Description                                         |
+| ----------- | ------- | --------------------------------------------------- |
+| state       | string  | The desired state to switch-to.                     |
+| curriedArgs | ...any? | Optional arguments to pass to transition callbacks. |
+
+| Returns  | Description                                       |
+| -------- | ------------------------------------------------- |
+| function | A function that can change the state when called. |
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('popup-menu', {
+  chart: `
+    idle -> menu-opened ->
+      (item-clicked | idle)
+
+    item-clicked -> idle
+  `,
+  startIn: 'menu-opened',
+})
+
+button.onclick = machine.Enter('item-clicked')
+machine.currentState()
+// "menu-opened"
+
+button.onclick()
+machine.currentState()
+// "item-clicked"
+```
+
+</details>
+
+---
+
 ### pause() / resume()
 
+```js
+machine.pause()
+```
+
+Pause the machine. .emit() and .enter() will be no-ops until the machine is .resume()'d.
+
+```js
+machine.resume()
+```
+
+Resume a .pause()'d machine.
+
+---
+
 ### reset()
+
+```js
+machine.reset()
+```
+
+Returns the state-machine to its starting-state and clears the state-history.
+
+All listeners will still be attached, but no events or transitions will be fired. The pause-state will be maintained.
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('carousel', {
+  chart: `
+    page-1 ->
+    page-2 ->
+    page-3 ->
+    page-4 -> page-1
+  `,
+})
+
+machine.enter('page-2')
+machine.reset()
+machine.currentState()
+// "page-1"
+```
+
+</details>
