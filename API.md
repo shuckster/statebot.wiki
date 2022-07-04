@@ -6,7 +6,7 @@ import { Statebot, isStatebot, routeIsPossible, assertRoute } from 'statebot'
 
 ## Hitchers
 
-### `performTransitions()`
+### #️⃣ `performTransitions()`
 
 ```js
 machine.performTransitions(transitions)
@@ -92,7 +92,7 @@ function sendData() {
 
 ---
 
-### `onTransitions()`
+### #️⃣ `onTransitions()`
 
 ```js
 machine.onTransitions(transitions)
@@ -179,7 +179,7 @@ machine.onTransitions(({ Enter }) => ({
 
 ---
 
-### `onEvent()`
+### #️⃣ `onEvent()`
 
 ```js
 machine.onEvent(name, cb)
@@ -229,7 +229,7 @@ setInterval(machine.Emit('timer'), 2000)
 
 ---
 
-### `on*()`
+### #️⃣ `on*()`
 
 ```js
 machine.on * (name, cb)
@@ -294,7 +294,7 @@ machine.enter('done')
 
 ## Status
 
-### canTransitionTo()
+### #️⃣ `canTransitionTo()`
 
 ```js
 machine.canTransitionTo(states, options?)
@@ -354,7 +354,7 @@ machine.canTransitionTo('play', {
 
 ---
 
-### statesAvailableFromHere()
+### #️⃣ `statesAvailableFromHere()`
 
 ```js
 machine.statesAvailableFromHere(state?)
@@ -391,7 +391,7 @@ machine.statesAvailableFromHere('receiving')
 
 ---
 
-### peek()
+### #️⃣ `peek()`
 
 ```js
 machine.peek(eventName, stateObject?)
@@ -456,7 +456,7 @@ machine.peek('start')
 
 ---
 
-### currentState()
+### #️⃣ `currentState()`
 
 ```js
 machine.currentState()
@@ -486,7 +486,7 @@ machine.currentState()
 
 ---
 
-### previousState()
+### #️⃣ `previousState()`
 
 ```js
 machine.previousState()
@@ -517,21 +517,295 @@ machine.previousState()
 
 ---
 
-### history()
+### #️⃣ `history()`
 
-### inState() / InState()
+```js
+machine.history()
+```
 
-### info()
+Returns all states the machine has been in so far, up to a limit set by `historyLimit` in `statebotOptions`.
 
-### inspect()
+| Returns       | Description                  |
+| ------------- | ---------------------------- |
+| Array<string> | A copy of the state-history. |
 
-### name()
+<details>
+<summary><code>Example</code></summary>
 
-### paused()
+```js
+var machine = Statebot('downloader', {
+  chart: `
+    loading -> (failure | success)
+      failure -> loading
+      success -> done
+  `,
+  historyLimit: 4,
+})
+
+machine.enter('failure')
+machine.enter('loading')
+machine.enter('success')
+machine.enter('done')
+machine.history()
+// ["failure", "loading", "success", "done"]
+```
+
+</details>
+
+---
+
+### #️⃣ `inState()` / `InState()`
+
+```js
+machine.inState(state, outputWhenTrue?, fnArgs?)
+```
+
+Checks if the `.currentState()` matches the specified state, immediately returning either true or false.
+
+If `outputWhenTrue` is specified, then it will be returned instead of true, and null will be returned instead of false.
+
+If a function is specified, then its return-value will be used as the true-value.
+
+An object can be used instead of a string, with the keys being the states and the values corresponding to their `outputWhenTrue` value. See the example below.
+
+| Parameter      | Type            | Description                                                                                                                                                                                                   |
+| -------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| state          | string / object | The state to test against. This can be a string if you have a single condition, or an object for multiple. (See example.)                                                                                     |
+| outputWhenTrue | any / function? | When a string is specified as the first argment, this becomes an optional true -value that is returned if the state matches. If a function is specified, it will be called and its return value will be used. |
+| fnArgs?        | ...any?         | Arguments that will pass into `outputWhenTrue()` if it has been defined as a function.                                                                                                                        |
+
+| Returns              |
+| -------------------- |
+| boolean / null / any |
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('little-revver', {
+  chart: `
+    idle ->
+      (gear-1 | gear-2 | reverse) ->
+    idle
+  `,
+})
+
+machine.inState('idle')
+// true
+
+machine.inState('idle', 'Purrrr...')
+// "Purrrr..."
+
+machine.enter('gear-1')
+
+// Since v2.7.0:
+machine.inState({
+  'idle': 'Purrrr...',
+  'gear-1': () => 'Chugga-chugga-chugga...',
+  'gear-2': () => 'Brumma-brumma-brum-brum...',
+  'reverse': false,
+})
+// "Chugga-chugga-chugga..."
+
+machine.inState('idle', () => {
+  console.log('Idling!')
+  return 'Purrrr...'
+})
+// null
+// ^ the function is not called at all in the `false` case,
+//   so no console.log either.
+```
+
+</details>
+
+```js
+machine.InState(state, outputWhenTrue?, curriedFnArgs?)
+```
+
+Returns a function which, when run, tests that `.currentState()` matches the specified state, returning either true or false.
+
+If `outputWhenTrue` is specified, then it will be returned instead of true, and null will be returned instead of false.
+
+(This is essentially a convenience wrapper around `.inState()`.)
+
+| PARAMETER      | TYPE            | DESCRIPTION                                                                                           |
+| -------------- | --------------- | ----------------------------------------------------------------------------------------------------- |
+| state          | string          | The state to test against.                                                                            |
+| outputWhenTrue | any / function? | Optional true-value. If a function is specified, it will be called and its return value will be used. |
+| curriedFnArgs  | ...any?         | Arguments that will curry into `outputWhenTrue()` if it has been defined as a function.               |
+
+| Returns  | Description                        |
+| -------- | ---------------------------------- |
+| function | A function that calls `.inState()` |
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('little-revver', {
+  chart: `
+    idle ->
+      (gear-1 | gear-2 | reverse) ->
+    idle
+  `,
+})
+
+var idling = machine.InState('idle')
+var purring = machine.InState('idle', () => {
+  console.log('Idling!')
+  return 'Purrrr...'
+})
+
+idling()
+// true
+
+purring()
+// Idling!
+// "Purrrr..."
+
+machine.enter('gear-1')
+purring()
+// null
+// ^ the function is not called at all in the `false` case,
+//   so no console.log either.
+```
+
+</details>
+
+---
+
+### #️⃣ `info()`
+
+```js
+machine.info()
+```
+
+Print information about the current machine to the console.
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('half-duplex', {
+  chart: `
+    idle -> sending | receiving -> done
+  `,
+})
+
+machine.info()
+// [half-duplex]: Information about this state-machine.
+// [half-duplex]: Listening for the following state-changes:
+// ┌─────────┬─────────────┬────────┐
+// │ (index) │   states    │   #    │
+// ├─────────┼─────────────┼────────┤
+// │    0    │   'done'    │ 'None' │
+// │    1    │   'idle'    │ 'None' │
+// │    2    │ 'receiving' │ 'None' │
+// │    3    │  'sending'  │ 'None' │
+// └─────────┴─────────────┴────────┘
+// [half-duplex] Listening for the following transitions:
+// ┌─────────┬───────────────────┬────────┐
+// │ (index) │    transitions    │   #    │
+// ├─────────┼───────────────────┼────────┤
+// │    0    │ 'idle->receiving' │ 'None' │
+// │    1    │  'idle->sending'  │ 'None' │
+// │    2    │ 'receiving->done' │ 'None' │
+// │    3    │  'sending->done'  │ 'None' │
+// └─────────┴───────────────────┴────────┘
+// [half-duplex]: Listening for the following events:
+// (No information)
+```
+
+</details>
+
+---
+
+### #️⃣ `inspect()`
+
+```js
+machine.inspect()
+```
+
+Get information about the current machine.
+
+Same details as `.info()` in object-form.
+
+| Returns |
+| ------- |
+| object  |
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('half-duplex', {
+  chart: `
+    idle -> sending | receiving -> done
+  `,
+})
+
+machine.inspect()
+// Will return an object with the following signature:
+//  { states, transitions, events }
+
+// These will each have key-values, the key being the name
+// and the value being the number of listeners attached.
+```
+
+</details>
+
+---
+
+### #️⃣ `name()`
+
+```js
+machine.name()
+```
+
+Returns the name of the state-machine.
+
+Used for logging and also by assertRoute() for the same.
+
+| Returns | Description                    |
+| ------- | ------------------------------ |
+| string  | The name of the state-machine. |
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('Ay, there’s the rub.', {
+  chart: `
+    the-question -> (to-be | not-to-be)
+      not-to-be -> perchance-to-dream
+  `,
+})
+
+machine.name()
+// "Ay, there’s the rub."
+```
+
+</details>
+
+---
+
+### #️⃣ `paused()`
+
+```js
+machine.paused()
+```
+
+Returns true if the machine is `.pause()`'d
+
+| Returns |
+| ------- |
+| boolean |
+
+---
 
 ## Actions
 
-### emit() / Emit()
+### #️⃣ `emit()` / `Emit()`
 
 ```js
 machine.emit(eventName, args?)
@@ -585,7 +859,7 @@ Creates a function that emits the specified event.
 
 (This is essentially a convenience wrapper around `.emit()`.)
 
-| PARAMETER   | TYPE    | DESCRIPTION                                                                          |
+| Parameter   | Type    | Description                                                                          |
 | ----------- | ------- | ------------------------------------------------------------------------------------ |
 | eventName   | string  | The desired event to `.emit()`.                                                      |
 | curriedArgs | ...any? | Arguments that will curry into the returned `emit()` function whenever it is called. |
@@ -635,7 +909,7 @@ machine.currentState()
 
 ---
 
-### enter() / Enter()
+### #️⃣ `enter()` / `Enter()`
 
 ```js
 machine.enter(state, args?)
@@ -723,7 +997,7 @@ machine.currentState()
 
 ---
 
-### pause() / resume()
+### #️⃣ `pause()` / `resume()`
 
 ```js
 machine.pause()
@@ -739,7 +1013,7 @@ Resume a `.pause()`'d machine.
 
 ---
 
-### reset()
+### #️⃣ `reset()`
 
 ```js
 machine.reset()
