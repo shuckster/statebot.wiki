@@ -86,7 +86,7 @@ machine.performTransitions({
 machine.emit('data-error', 'Did you hear that?')
 ```
 
-Here's the API:
+Here's the [API](https://github.com/shuckster/statebot/wiki/API):
 
 | Hitchers                           | Status                                                    | Actions              |
 | ---------------------------------- | --------------------------------------------------------- | -------------------- |
