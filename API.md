@@ -533,13 +533,115 @@ machine.previousState()
 
 ### emit() / Emit()
 
+```js
+machine.emit(eventName, args?)
+```
+
+Immediately emits an event, firing any listeners added using `.performTransitions()` or `.onEvent()`.
+
+| Parameter | Type    | Description                              |
+| --------- | ------- | ---------------------------------------- |
+| eventName | string  | The event name.                          |
+| args      | ...any? | Optional arguments to pass to listeners. |
+
+| Returns | Description                             |
+| ------- | --------------------------------------- |
+| boolean | Whether or not the event had listeners. |
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('basic-form', {
+  chart: `
+    idle -> sending -> redirect
+  `,
+})
+
+machine.performTransitions({
+  'idle -> sending': {
+    on: 'post-data',
+    then: (...args) => {
+      console.log('Event args: ', args)
+      // setTimeout(machine.Enter('redirect'), 5000)
+    },
+  },
+})
+
+machine.emit('post-data', 'Hello, world!')
+// Event args: ["Hello, world!"]
+
+machine.currentState()
+// "sending"
+```
+
+</details>
+
+```js
+machine.Emit(eventName, curriedArgs?)
+```
+
+Creates a function that emits the specified event.
+
+(This is essentially a convenience wrapper around `.emit()`.)
+
+| PARAMETER   | TYPE    | DESCRIPTION                                                                          |
+| ----------- | ------- | ------------------------------------------------------------------------------------ |
+| eventName   | string  | The desired event to `.emit()`.                                                      |
+| curriedArgs | ...any? | Arguments that will curry into the returned `emit()` function whenever it is called. |
+
+| Returns  | Description                                |
+| -------- | ------------------------------------------ |
+| function | A function that emits the specified event. |
+
+<details>
+<summary><code>Example</code></summary>
+
+```js
+var machine = Statebot('traffic-lights', {
+  chart: `
+    go ->
+      prepare-to-stop ->
+      stop
+
+    // ...gotta keep that traffic flowing
+    stop ->
+      prepare-to-go ->
+      go
+  `,
+  startIn: 'stop',
+})
+
+machine.performTransitions({
+  'stop -> prepare-to-go': { on: 'timer' },
+  'prepare-to-go -> go': { on: 'timer' },
+  'go -> prepare-to-stop': { on: 'timer' },
+  'prepare-to-stop -> stop': { on: 'timer' },
+})
+
+var nextTrafficLight = machine.Emit('timer')
+machine.currentState()
+// "stop"
+
+nextTrafficLight()
+nextTrafficLight()
+nextTrafficLight()
+
+machine.currentState()
+// "prepare-to-stop"
+```
+
+</details>
+
+---
+
 ### enter() / Enter()
 
 ```js
 machine.enter(state, args?)
 ```
 
-Immediately changes to the specified state, so long as it is accessible from the .currentState().
+Immediately changes to the specified state, so long as it is accessible from the `.currentState()`.
 
 | Parameter | Type    | Description                                         |
 | --------- | ------- | --------------------------------------------------- |
@@ -581,9 +683,9 @@ machine.enter('showing-modal')
 machine.Enter (state, curriedArgs?)
 ```
 
-Creates a function that changes to the specified state, so long as it is accessible from the .currentState().
+Creates a function that changes to the specified state, so long as it is accessible from the `.currentState()`.
 
-(This is essentially a convenience wrapper around .enter().)
+(This is essentially a convenience wrapper around `.enter()`.)
 
 | Parameter   | Type    | Description                                         |
 | ----------- | ------- | --------------------------------------------------- |
@@ -627,13 +729,13 @@ machine.currentState()
 machine.pause()
 ```
 
-Pause the machine. .emit() and .enter() will be no-ops until the machine is .resume()'d.
+Pause the machine. `.emit()` and `.enter()` will be no-ops until the machine is `.resume()`'d.
 
 ```js
 machine.resume()
 ```
 
-Resume a .pause()'d machine.
+Resume a `.pause()`'d machine.
 
 ---
 
