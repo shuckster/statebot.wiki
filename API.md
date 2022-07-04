@@ -680,7 +680,7 @@ machine.enter('showing-modal')
 </details>
 
 ```js
-machine.Enter (state, curriedArgs?)
+machine.Enter(state, curriedArgs?)
 ```
 
 Creates a function that changes to the specified state, so long as it is accessible from the `.currentState()`.
