@@ -2,6 +2,8 @@
 
 ```js
 import { Statebot, isStatebot, routeIsPossible, assertRoute } from 'statebot'
+
+var machine = Statebot('name', { ... })
 ```
 
 ## Hitchers
