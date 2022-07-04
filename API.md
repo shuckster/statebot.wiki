@@ -1,7 +1,7 @@
 # `statebot` 🤖 docs
 
 ```js
-import { Statebot, isStatebot, routeIsPossible, assertRoute } from 'statebot'
+import { Statebot, isStatebot } from 'statebot'
 
 var machine = Statebot('name', { ... })
 ```
