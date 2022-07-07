@@ -2,6 +2,8 @@
 
 ```js
 import { Statebot, isStatebot } from 'statebot'
+import { routeIsPossible, assertRoute } from 'statebot/assert'
+import { useStatebot, useStatebotEvent, useStatebotFactory } from 'statebot/hooks/[react|mithril]'
 ```
 
 Describe the states of a program using a flowchart-like syntax. Statebot is an [FSM](https://en.wikipedia.org/wiki/Finite-state_machine).
