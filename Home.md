@@ -1,7 +1,7 @@
 # `statebot` 🤖 docs
 
 ```js
-import { Statebot, isStatebot, routeIsPossible, assertRoute } from 'statebot'
+import { Statebot, isStatebot } from 'statebot'
 ```
 
 Describe the states of a program using a flowchart-like syntax. Statebot is an [FSM](https://en.wikipedia.org/wiki/Finite-state_machine).
@@ -10,7 +10,7 @@ You're reading the documentation. Other exits are:
 
 - The [README file](https://github.com/shuckster/statebot/blob/master/README.md)
 - The [Github Repo](https://github.com/shuckster/statebot)
-- `useStatebot` with [React](https://github.com/shuckster/statebot-react-hooks) and [Mithril](https://github.com/shuckster/statebot-mithril-hooks) Hooks
+- `useStatebot` with [React](https://github.com/shuckster/statebot/tree/master/hooks/react) and [Mithril](https://github.com/shuckster/statebot/tree/master/hooks/mithril) Hooks
 - The shell-script version, [Statebot-sh](https://github.com/shuckster/statebot-sh)
 
 ### Jump right in
